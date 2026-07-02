@@ -3,6 +3,7 @@ vim.g.maplocalleader = " "
 vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/site")
 require("config.options")
 require("config.keymaps")
+require("config.commands")
 require("config.lazy")
 
 -- DE FIX VOOR DE ROSLYN -30099 ERROR
