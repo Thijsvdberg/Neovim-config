@@ -17,7 +17,8 @@ return {
 				filesystem = {
 					filtered_items = {
 						visible = false,
-						hide_gitignored = false,
+						hide_dotfiles = false,
+						hide_gitignored = true,
 					},
 				},
 				window = {
