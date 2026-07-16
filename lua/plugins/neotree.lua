@@ -2,6 +2,7 @@ return {
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		branch = "v3.x",
+		enabled = vim.g.in_git_mergetool ~= true,
 		lazy = false,
 		dependencies = {
 			"nvim-lua/plenary.nvim",

@@ -56,6 +56,27 @@ return {
             { "<leader>lu", "<cmd>lua vim.lsp.buf.references()<cr>",                                         desc = "Find references" },
             { "<leader>lq", "<cmd>lua vim.lsp.buf.hover()<cr>",                                              desc = "Symbol info" },
             { "<leader>li", "<cmd>lua vim.diagnostic.open_float()<cr>",                                      desc = "Dianostics info" },
+
+            -- Mergetool
+            { "<leader>d",  group = "diff/merge" },
+            { "<leader>d1", desc = "Take LOCAL" },
+            { "<leader>d2", desc = "Take BASE" },
+            { "<leader>d3", desc = "Take REMOTE" },
+            { "<leader>du", desc = "Update diff" },
+            { "<leader>dk", desc = "Prev hunk" },
+            { "<leader>dj", desc = "Next hunk" },
+        })
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = "diff",
+            callback = function()
+                vim.keymap.set("n", "<leader>d1", ":diffget LOCAL<cr>")
+                vim.keymap.set("n", "<leader>d2", ":diffget BASE<cr>")
+                vim.keymap.set("n", "<leader>d3", ":diffget REMOTE<cr>")
+                vim.keymap.set("n", "<leader>du", ":diffupdate<cr>")
+                vim.keymap.set("n", "<leader>dk", "]c")
+                vim.keymap.set("n", "<leader>dj", "[c")
+
+            end,
         })
     end,
 }

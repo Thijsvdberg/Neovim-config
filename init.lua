@@ -1,6 +1,11 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/site")
+
+require("config.functions")
+
+vim.g.in_git_mergetool = is_git_mergetool_session()
+
 require("config.options")
 require("config.keymaps")
 require("config.commands")

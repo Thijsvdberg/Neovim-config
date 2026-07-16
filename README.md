@@ -30,6 +30,18 @@ choco install llvm
 
 Run `:TSUpdate`, `:TSInstall <broken-parser-name>`
 
+## Git mergetool (Neovim)
+Use explicit Git placeholders so the batch script receives the expected four files:
+Add `~\AppData\Local\nvim\tools` to your PATH
+
+```
+git config --global merge.tool nvim
+git config --global mergetool.nvim.cmd "nvim-mergetool.bat \"$LOCAL\" \"$BASE\" \"$REMOTE\" \"$MERGED\""
+git config --global mergetool.nvim.trustExitCode true
+```
+
+This setup launches Neovim in diff mode with LOCAL/BASE/REMOTE on the top row and MERGED in a bottom full-width pane (`nvim -d -O ...` plus window rearrange), and suppresses Neo-tree during merge sessions.
+
 # Neovim from scratch
 
 When I initially created this repo I didn't anticipate the amount of breaking changes introduced by the rapidly developing plugin ecosystem.  All packages are pinned in `master` so it will remain stable and you can always follow the [videos](https://www.youtube.com/watch?v=ctH-a-1eUME&list=PLhoH5vyxr6Qq41NFL4GvhFp-WLd5xzIzZ)
