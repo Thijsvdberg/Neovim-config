@@ -13,7 +13,7 @@ return {
             -- Vertel Neovim dat deze configuratie uitsluitend voor Lua-bestanden geldt
             filetypes = { "lua" },
             -- Zoek de rootmap op basis van je .git of init.lua
-            root_marker = { "init.lua", ".git" },
+            root_markers = { "init.lua", ".git" },
             settings = {
                 Lua = {
                     telemetry = { enable = false },

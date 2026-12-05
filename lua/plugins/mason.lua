@@ -28,8 +28,7 @@ return {
                     "html-lsp",
                     "clangd"
                 },
-                -- Voer de installatie direct asynchroon uit bij het opstarten van Neovim
-                run_on_start = true,
+                run_on_start = false,
             })
         end,
     },
